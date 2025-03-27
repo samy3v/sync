@@ -1,6 +1,4 @@
-
-.env
-
+backend/.env 
 
 serviceAccountKey.json
 
