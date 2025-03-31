@@ -1,32 +1,40 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 export default function HomePage() {
   return (
     <div className="homepage">
+      {/* Navigation bar with Login and Sign Up buttons */}
+      <div className="navbar">
+        <Link to="/Login">
+          <button className="nav-btn">Login</button>
+        </Link>
+        <Link to="/SignUp">
+          <button className="nav-btn">Sign Up</button>
+        </Link>
+      </div>
+
       {/* Hero Section */}
       <header className="hero">
         <div className="hero-overlay">
           <h1 className="hero-title">Sync</h1>
-          <p className="hero-subtitle">
-            Customize your living experiences
-          </p>
+          <p className="hero-subtitle">Customize your living experiences</p>
           <button className="cta-button">Get Started</button>
         </div>
       </header>
-
 
       {/* About Section */}
       <section className="about">
         <h2>About Us</h2>
         <p>
-        Sync revolutionizes the college moving experience by analyzing your Google Maps search history to understand your lifestyle preferences and provide tailored suggestions for ideal locations in your new hometown.
+          Sync revolutionizes the college moving experience by analyzing your Google Maps search history to understand your lifestyle preferences and provide tailored suggestions for ideal locations in your new hometown.
         </p>
       </section>
 
       {/* Footer */}
       <footer className="footer">
-        <p>&copy;  All rights reserved.</p>
+        <p>&copy; All rights reserved.</p>
       </footer>
     </div>
   );
