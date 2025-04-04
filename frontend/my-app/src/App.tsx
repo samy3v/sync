@@ -5,9 +5,12 @@ import { Routes, Route } from "react-router-dom";
 import LoginPage from "./pages/Login";
 import HomePage from "./pages/Home";
 import SignUp from "./pages/SignUp";
+import Recommendation from './pages/Recommendation';
+import Saved from './pages/Saved';
 import MapPage from "./pages/map";
 
 import "./App.css";
+
 
 function App() {
   return (
@@ -15,6 +18,8 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignUp />} />
+      <Route path="/recommendations" element={<Recommendation />}/>
+      <Route path="/saved" element={<Saved />}/>
       <Route path="/map" element={<MapPage/>}/>
     </Routes>
   );
