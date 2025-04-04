@@ -20,7 +20,9 @@ export default function HomePage() {
         <div className="hero-overlay">
           <h1 className="hero-title">Sync</h1>
           <p className="hero-subtitle">Customize your living experiences</p>
-          <button className="cta-button">Get Started</button>
+          <Link to="/map">
+            <button className="cta-button">Get Started</button>
+          </Link>
         </div>
       </header>
 
