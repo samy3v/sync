@@ -1,7 +1,10 @@
 import React from "react";
 import "./Home.css";
 
+import { useNavigate } from "react-router-dom";
+
 export default function HomePage() {
+  const navigate = useNavigate();
   return (
     <div className="homepage">
       {/* Hero Section */}
@@ -11,7 +14,7 @@ export default function HomePage() {
           <p className="hero-subtitle">
             Customize your living experiences
           </p>
-          <button className="cta-button">Get Started</button>
+          <button className="cta-button" onClick={() => navigate("/signup")}>Get Started</button>
         </div>
       </header>
 
