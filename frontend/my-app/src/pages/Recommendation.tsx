@@ -1,4 +1,6 @@
-import "./Places.css"
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import "./Places.css";
 
 type Place = {
   name: string;
@@ -13,7 +15,6 @@ type PlaceCategory = {
   places: Place[];
 };
 
-// Sample data
 const data: PlaceCategory[] = [
   {
     type: "Grocery Stores",
@@ -121,14 +122,49 @@ const data: PlaceCategory[] = [
   },
 ];
 
+const STORAGE_KEY = "heartedPlaces";
+
 export default function Recommendation() {
+  const [savedPlaces, setSavedPlaces] = useState<Record<string, boolean>>(() => {
+    try {
+      const json = localStorage.getItem(STORAGE_KEY);
+      return json ? JSON.parse(json) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPlaces));
+  }, [savedPlaces]);
+
+  const toggleHeart = (name: string) => {
+    setSavedPlaces(prev => ({
+      ...prev,
+      [name]: !prev[name],
+    }));
+  };
+
   return (
-    <div>
-      {data.map((category) => (
+    <div className="recommendation-container">
+      <Link to="/saved" className="saved-button" aria-label="Go to Saved">
+        Saved
+      </Link>
+
+      {data.map(category => (
         <div key={category.type} className="category-section">
           <h2>{category.type}</h2>
-          {category.places.map((place, idx) => (
-            <div key={idx} className="place-block">
+          {category.places.map(place => (
+            <div key={place.name} className="place-block">
+              {/* per‑item heart button */}
+              <button
+                className={`heart-button ${savedPlaces[place.name] ? "saved" : ""}`}
+                onClick={() => toggleHeart(place.name)}
+                aria-label={savedPlaces[place.name] ? "Unsave" : "Save"}
+              >
+                {savedPlaces[place.name] ? "♥" : "♡"}
+              </button>
+
               <div className="place-info">
                 <h3>{place.name}</h3>
                 <p><strong>Hours:</strong> {place.openHours}</p>
@@ -144,4 +180,4 @@ export default function Recommendation() {
       ))}
     </div>
   );
-};
+}
