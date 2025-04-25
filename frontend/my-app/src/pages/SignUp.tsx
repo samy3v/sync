@@ -36,7 +36,9 @@ export default function SignUp() {
             Sign up with Google
         </button>
         {authError && <p style={{color: 'red'}}>{authError}</p>}
-        <a className="link" href="/login">Back To Login</a>
+        <a className="link" href="/login">Use Existing Login</a>
+        <br />
+        <a className="link" href="/">Back to Home</a>
         </div>
     );
 }

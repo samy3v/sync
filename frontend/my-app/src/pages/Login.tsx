@@ -57,6 +57,8 @@ export default function LoginPage() {
         />
       </form>
       <a className="link" href="/signup">Sign Up</a>
+      <br />
+      <a className="link" href="/">Back to Home</a>
     </div>
   );
 }
