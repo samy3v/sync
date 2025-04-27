@@ -1,6 +1,14 @@
 body{
     text-align: center;
 }
+html,  
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: url("/images/login-bg.jpg") center/cover no-repeat fixed;           
+  
+}
 
 h4{
     font-size: 35px;
@@ -41,14 +49,14 @@ form{
     border: none;
     font-family: 'Montserrat';
     font-size: 20px;
-    color: #FFFFFF;
+    color: #ffffff;
     box-shadow: 0 4px 8px 0 rgba(181, 141, 237, 0.7), 0 6px 20px 0 rgba(181, 141, 237, 0.9);
     cursor: pointer;
 }
 
 .login{
     display: inline-block;
-    background: #FFFFFF;
+    background: #ffffff;
     width: 434px;
     height: 700px;
     margin-top: 10%;
