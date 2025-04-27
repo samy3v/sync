@@ -2,7 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
+import { useNavigate } from "react-router-dom";
+
 export default function HomePage() {
+  const navigate = useNavigate();
   return (
     <div className="homepage">
       {/* Navigation bar with Login and Sign Up buttons */}
@@ -21,7 +24,7 @@ export default function HomePage() {
           <h1 className="hero-title">Sync</h1>
           <p className="hero-subtitle">Customize your living experiences</p>
           <Link to="/recommendations">
-            <button className="cta-button">Get Started</button>
+            <button className="cta-button" onClick={() => navigate("/signup")}>Get Started</button>
           </Link>
         </div>
       </header>
