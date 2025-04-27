@@ -22,7 +22,7 @@ export default function SignUp() {
           photoURL: user.photoURL,
           createdAt: new Date()
         }, { merge: true });
-        navigate("/");
+        navigate("/recommendations");
       } catch (error: any) {
         setAuthError(error.message || "Google sign-in failed");
       }
