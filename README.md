@@ -9,6 +9,7 @@ Sync revolutionizes the college moving experience by analyzing your Google Maps 
 Backend Team:
 - Samy Bouzamondo (samyb2)
 - Shria Halkoda (shalk2)
+
 Frontend Team:
 - Xinghan Chen (xc63)
 - Nian Lyu (nianlyu2)
