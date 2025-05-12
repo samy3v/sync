@@ -1,4 +1,51 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
+
+const cardStyle: React.CSSProperties = {
+  width: '100vw',
+  minHeight: '100vh',
+  margin: 0,
+  padding: 0,
+  background: "#f9f9fb",
+  borderRadius: 0,
+  boxShadow: "none",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "flex-start",
+};
+
+const innerStyle: React.CSSProperties = {
+  width: '70%',
+  maxWidth: 900,
+  margin: '32px auto',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+};
+
+const buttonStyle: React.CSSProperties = {
+  padding: "10px 16px",
+  borderRadius: 8,
+  border: "none",
+  background: "#2b6cb0",
+  color: "#fff",
+  fontWeight: 600,
+  fontSize: 16,
+  cursor: "pointer",
+  marginTop: 12,
+  marginBottom: 8,
+  transition: "background 0.2s",
+};
+
+const errorStyle: React.CSSProperties = {
+  color: "#e53e3e",
+  background: "#fff5f5",
+  padding: 12,
+  borderRadius: 8,
+  marginTop: 12,
+  width: "100%",
+  textAlign: "center",
+};
 
 const UploadTakeout: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -7,10 +54,31 @@ const UploadTakeout: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [locationResult, setLocationResult] = useState<any>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [dragActive, setDragActive] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       setFile(e.target.files[0]);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      setFile(e.dataTransfer.files[0]);
+    }
+  };
+
+  const handleDrag = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
     }
   };
 
@@ -41,75 +109,113 @@ const UploadTakeout: React.FC = () => {
   const handleShareLocation = async () => {
     setLocationError(null);
     setLocationResult(null);
-    console.debug('[Geolocation] Starting location share');
     if (!navigator.geolocation) {
       setLocationError("Geolocation is not supported by your browser.");
-      console.debug('[Geolocation] Geolocation not supported');
       return;
     }
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         const { latitude, longitude } = position.coords;
-        console.debug(`[Geolocation] Got position: lat=${latitude}, lng=${longitude}`);
         try {
           const res = await fetch("http://localhost:5000/api/location/share", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ latitude, longitude }),
           });
-          if (!res.ok) {
-            console.debug('[Geolocation] Backend responded with error', res.status);
-            throw new Error("Failed to share location");
-          }
+          if (!res.ok) throw new Error("Failed to share location");
           const data = await res.json();
           setLocationResult(data);
-          console.debug('[Geolocation] Location shared successfully', data);
         } catch (err: any) {
           setLocationError(err.message || "Unknown error");
-          console.debug('[Geolocation] Fetch error', err);
         }
       },
       (err) => {
         setLocationError(`Unable to retrieve your location: ${err.message} (code ${err.code})`);
-        console.debug('[Geolocation] Error retrieving location', err);
       }
     );
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: "2rem auto", padding: 24, background: "#fff", borderRadius: 12, boxShadow: "0 2px 8px rgba(0,0,0,0.1)" }}>
-      <h2>Upload Google Takeout Data</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="file"
-          accept=".zip"
-          onChange={handleFileChange}
-          disabled={uploading}
-          style={{ marginBottom: 16 }}
-        />
-        <br />
-        <button type="submit" disabled={!file || uploading} style={{ padding: "8px 24px" }}>
+    <div style={cardStyle}>
+      <h1 style={{ fontWeight: 700, fontSize: 28, marginBottom: 8 }}>Upload Google Takeout</h1>
+      <p style={{ color: "#4a5568", marginBottom: 24, textAlign: "center" }}>
+        Upload your Google Takeout <b>.zip</b> file to generate your personalized profile. <br />
+        We never store your data.
+      </p>
+      <form onSubmit={handleSubmit} style={{ width: "100%" }}>
+        <div
+          onDragEnter={handleDrag}
+          onDragLeave={handleDrag}
+          onDragOver={handleDrag}
+          onDrop={handleDrop}
+          style={{
+            border: dragActive ? "2px solid #3182ce" : "2px dashed #cbd5e1",
+            background: dragActive ? "#ebf8ff" : "#f1f5f9",
+            borderRadius: 12,
+            padding: 32,
+            textAlign: "center",
+            cursor: "pointer",
+            marginBottom: 18,
+            transition: "border 0.2s, background 0.2s",
+            maxWidth: 340,
+            marginLeft: 'auto',
+            marginRight: 'auto',
+          }}
+          onClick={() => inputRef.current?.click()}
+        >
+          <input
+            ref={inputRef}
+            type="file"
+            accept=".zip"
+            onChange={handleFileChange}
+            disabled={uploading}
+            style={{ display: "none" }}
+          />
+          <div style={{ fontSize: 40, color: "#3182ce", marginBottom: 8 }}>
+            <span role="img" aria-label="Upload">📁</span>
+          </div>
+          {file ? (
+            <span style={{ color: "#2b6cb0", fontWeight: 600 }}>{file.name}</span>
+          ) : (
+            <span style={{ color: "#4a5568" }}>Drag & drop your .zip file here, or click to select</span>
+          )}
+        </div>
+        <button
+          type="submit"
+          disabled={!file || uploading}
+          style={{ ...buttonStyle, opacity: !file || uploading ? 0.6 : 1 }}
+        >
           {uploading ? "Uploading..." : "Upload"}
         </button>
       </form>
-      <hr style={{ margin: '32px 0' }} />
-      <h2>Share Current Location</h2>
-      <button onClick={handleShareLocation} style={{ padding: "8px 24px", marginBottom: 8 }}>Share My Location</button>
-      {locationError && <div style={{ color: "red", marginTop: 8 }}>{locationError}</div>}
-      {locationResult && (
-        <div style={{ marginTop: 16 }}>
-          <h3>Location Shared</h3>
-          <pre style={{ background: "#f6f8fa", padding: 12, borderRadius: 6, maxHeight: 200, overflow: "auto" }}>
-            {JSON.stringify(locationResult, null, 2)}
+      {error && <div style={{ ...errorStyle, marginTop: 10, marginBottom: 0 }}>{error}</div>}
+      {result && (
+        <div style={{ marginTop: 10, width: "100%" }}>
+          <h3 style={{ fontWeight: 600, fontSize: 20, marginBottom: 8 }}>User Profile (parsed)</h3>
+          <pre style={{ background: "#f6f8fa", padding: 14, borderRadius: 8, maxHeight: 320, overflow: "auto" }}>
+            {JSON.stringify(result, null, 2)}
           </pre>
         </div>
       )}
-      {error && <div style={{ color: "red", marginTop: 16 }}>{error}</div>}
-      {result && (
-        <div style={{ marginTop: 24 }}>
-          <h3>User Profile (parsed)</h3>
-          <pre style={{ background: "#f6f8fa", padding: 12, borderRadius: 6, maxHeight: 400, overflow: "auto" }}>
-            {JSON.stringify(result, null, 2)}
+      {/* Limit whitespace below upload to max 100px */}
+      <div style={{ minHeight: 0, height: (!error && !result) ? '32px' : '0', maxHeight: '2px' }} />
+      <hr style={{ margin: '0 0 10px 0', width: "100%" }} />
+      <h2 style={{ fontWeight: 700, fontSize: 22, marginBottom: 10 }}>Share Your Current Location</h2>
+      <p style={{ color: "#4a5568", marginBottom: 16, textAlign: "center" }}>
+        Share your location to help us personalize your recommendations.
+      </p>
+      <button
+        onClick={handleShareLocation}
+        style={{ ...buttonStyle, background: "#319795" }}
+      >
+        <span role="img" aria-label="Map Pin">📍</span> Share My Location
+      </button>
+      {locationError && <div style={errorStyle}>{locationError}</div>}
+      {locationResult && (
+        <div style={{ marginTop: 18, width: "100%" }}>
+          <h3 style={{ fontWeight: 600, fontSize: 18, marginBottom: 6 }}>Location Shared</h3>
+          <pre style={{ background: "#f6f8fa", padding: 12, borderRadius: 8, maxHeight: 180, overflow: "auto" }}>
+            {JSON.stringify(locationResult, null, 2)}
           </pre>
         </div>
       )}
