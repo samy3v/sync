@@ -23,7 +23,7 @@ export default function HomePage() {
         <div className="hero-overlay">
           <h1 className="hero-title">Sync</h1>
           <p className="hero-subtitle">Customize your living experiences</p>
-          <button className="cta-button" onClick={() => navigate("/signup")}>Get Started</button>
+          <button className="cta-button" onClick={() => navigate("/recommendations")}>Get Started</button>
         </div>
       </header>
 

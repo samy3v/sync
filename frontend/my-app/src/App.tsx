@@ -8,6 +8,7 @@ import SignUp from "./pages/SignUp";
 import Recommendation from './pages/Recommendation';
 import Saved from './pages/Saved';
 import MapPage from "./pages/map";
+import UploadTakeout from "./pages/UploadTakeout";
 
 import "./App.css";
 
@@ -21,6 +22,7 @@ function App() {
       <Route path="/recommendations" element={<Recommendation />}/>
       <Route path="/saved" element={<Saved />}/>
       <Route path="/map" element={<MapPage/>}/>
+      <Route path="/upload-takeout" element={<UploadTakeout />} />
     </Routes>
   );
 }

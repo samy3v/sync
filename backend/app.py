@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 # IMPORT THE NECESSARY LIBRARIES
 from flask import Flask, request, jsonify
 
@@ -8,24 +11,20 @@ from flask_cors import CORS
 from services.google_maps import get_place_details, search_places
 from services.cache import cache
 from routes.location_routes import location_routes
+from routes.takeout_routes import takeout_routes
+from routes.location_share_routes import location_share_routes
 
 import os 
-# LOADING VARIABLES FROM THE .ENV FILE 
-from dotenv import load_dotenv 
-
-load_dotenv()
 
 def create_app(testing=False):
     app = Flask(__name__)
     
-    # Configure CORS
-    CORS(app, resources={
-        r"/*": {
-            "origins": os.getenv("FRONTEND_URL", "http://localhost:3000"),
-            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-            "allow_headers": ["Content-Type", "Authorization"]
-        }
-    })
+    # Configure CORS (bulletproof for local dev)
+    CORS(app, resources={r"/*": {
+        "origins": ["http://localhost:3000"],
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Authorization"]
+    }})
     
     # Initialize Firebase Admin SDK only in non-testing mode
     if not testing:
@@ -34,7 +33,7 @@ def create_app(testing=False):
         from firebase.auth import create_user, get_user_by_email
         from firebase.firestore import save_user_profile, get_user_profile
         
-        cred = credentials.Certificate('serviceAccountKey.json')
+        cred = credentials.Certificate('firebase\serviceAccountkey.json')
         try:
             firebase_admin.initialize_app(cred)
         except ValueError:
@@ -52,6 +51,8 @@ def create_app(testing=False):
     
     # Register blueprints
     app.register_blueprint(location_routes, url_prefix='/api/locations')
+    app.register_blueprint(takeout_routes)
+    app.register_blueprint(location_share_routes, url_prefix='/api/location')
     
     # --------------------------
     #AUTHENTIFICATION ROUTES
