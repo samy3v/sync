@@ -5,9 +5,9 @@ Sync revolutionizes the college moving experience by analyzing your Google Maps 
 
 College life comes with enough challenges—finding your new favorite coffee shop shouldn’t be one of them. Sync taps into your past Google Maps searches to:
 
-- Build a personalized “profile” of your favorite spot types  
 - Surface recommendations in your new city that match your habits  
 - Save you hours (even days) of manual location hunting
+- Record your favorite Cafe, Restaurants, and Groceries with one click
 ## Key Features
 - **Google OAuth2 Sign‑In**  
 - **AI‑Driven Preference Profiling** based on Maps history   
