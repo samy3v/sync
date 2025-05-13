@@ -1,4 +1,3 @@
-
 .place-block {
   position: relative;
   display: flex;
@@ -44,25 +43,215 @@
   background: rgba(255,255,255,1);
 }
 .recommendation-container {
-  position: relative;
-  padding-top: 2rem; 
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.recommendations-section {
+  margin: 0;
+  padding: 0;
+}
+
+.recommendations-section h2 {
+  color: #333;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  font-size: 1.5rem;
+}
+
+.recommendation-category {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.recommendation-category h3 {
+  color: #444;
+  margin: 0 0 0.75rem 0;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  background-color: #f0f7ff;
+  color: #007bff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  margin: 0;
+}
+
+.tag:hover {
+  background-color: #007bff;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.place-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.place-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.place-details {
+  flex: 1;
+}
+
+.place-details h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.place-details p {
+  margin: 0.25rem 0;
+  color: #666;
+}
+
+.place-details button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 0.5rem;
+  transition: transform 0.2s;
+}
+
+.place-details button:hover {
+  transform: scale(1.1);
+}
+
+.heart-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 1;
+}
+
+.heart-button:hover {
+  transform: scale(1.1);
+}
+
+.heart-button.saved {
+  color: #e0245e;
 }
 
 .saved-button {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: #ff0000;
-  color: rgb(255, 255, 255);
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  background-color: #6c757d;
+  color: white;
   text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  transition: background 0.2s;
+  border-radius: 8px;
+  transition: background-color 0.2s;
 }
 
 .saved-button:hover {
-  background: #e65c00;
+  background-color: #5a6268;
+}
+
+.error-message {
+  color: #dc3545;
+  background-color: #f8d7da;
+  padding: 0.5rem;
+  border-radius: 8px;
+  margin: 0.25rem 0;
+}
+
+.success-message {
+  color: #28a745;
+  background-color: #d4edda;
+  padding: 0.5rem;
+  border-radius: 8px;
+  margin: 0.25rem 0;
+}
+
+.city-form {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.city-input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.city-input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.search-button {
+  padding: 0.5rem 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-button:hover {
+  background-color: #0056b3;
+}
+
+.search-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
 }
 

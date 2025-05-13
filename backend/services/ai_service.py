@@ -2,6 +2,7 @@
 AI service for analyzing user preferences and generating recommendations using Google's Gemini.
 """
 import os
+import json
 from typing import Dict, List, Optional
 import google.generativeai as genai
 from functools import lru_cache
@@ -9,7 +10,7 @@ from .cache import cache
 
 # Configure Gemini
 genai.configure(api_key=os.getenv('GEMINI_API_KEY'))
-model = genai.GenerativeModel('gemini-pro')
+model = genai.GenerativeModel('gemini-1.5-flash')  
 
 def create_analysis_prompt(history: List[Dict], favorites: List[Dict]) -> str:
     """Create a prompt for Gemini to analyze user preferences."""
@@ -28,24 +29,24 @@ def create_analysis_prompt(history: List[Dict], favorites: List[Dict]) -> str:
     Favorite Places:
     {favorites}
 
-    Format the response as a JSON object with these keys:
-    {
-        "preferred_place_types": [],
-        "price_range": "",
-        "preferred_cuisines": [],
-        "ambiance_preferences": [],
-        "typical_visit_times": [],
-        "location_preferences": [],
-        "rating_threshold": 0.0
-    }
+    Return ONLY a JSON object with these exact keys and appropriate values:
+    {{
+        "preferred_place_types": ["type1", "type2", "type3"],
+        "price_range": "$$",
+        "preferred_cuisines": ["cuisine1", "cuisine2"],
+        "ambiance_preferences": ["ambiance1", "ambiance2"],
+        "typical_visit_times": ["time1", "time2"],
+        "location_preferences": ["location1", "location2"],
+        "rating_threshold": 4.0
+    }}
     """
     return prompt.format(
-        history=str(history),
-        favorites=str(favorites)
+        history=json.dumps(history, indent=2),
+        favorites=json.dumps(favorites, indent=2)
     )
 
 @cache.memoize(timeout=3600)  # Cache for 1 hour
-async def analyze_user_preferences(
+def analyze_user_preferences(
     search_history: List[Dict],
     favorite_places: List[Dict]
 ) -> Dict:
@@ -55,11 +56,18 @@ async def analyze_user_preferences(
     """
     try:
         prompt = create_analysis_prompt(search_history, favorite_places)
-        response = await model.generate_content(prompt)
+        response = model.generate_content(prompt)
         
-        # Parse the JSON response from Gemini
-        preferences = response.text
-        return eval(preferences)  # Convert string to dict
+        # Extract JSON from the response
+        response_text = response.text.strip()
+        if response_text.startswith('```json'):
+            response_text = response_text[7:-3]  # Remove ```json and ``` markers
+        elif response_text.startswith('```'):
+            response_text = response_text[3:-3]  # Remove ``` markers
+        
+        # Parse the JSON response
+        preferences = json.loads(response_text)
+        return preferences
     except Exception as e:
         print(f"Error analyzing preferences: {e}")
         return {
@@ -81,21 +89,21 @@ def create_recommendation_prompt(preferences: Dict, new_location: str) -> str:
     User Preferences:
     {preferences}
 
-    Format the response as a JSON object with these keys:
-    {
-        "recommended_searches": [],  # List of search terms
-        "place_types": [],  # Specific Google Places types
-        "areas_to_explore": [],  # Neighborhoods or areas
-        "local_adaptations": []  # How their preferences map to local options
-    }
+    Return ONLY a JSON object with these exact keys and appropriate values:
+    {{
+        "recommended_searches": ["search1", "search2", "search3"],
+        "place_types": ["type1", "type2", "type3"],
+        "areas_to_explore": ["area1", "area2", "area3"],
+        "local_adaptations": ["adaptation1", "adaptation2", "adaptation3"]
+    }}
     """
     return prompt.format(
         location=new_location,
-        preferences=str(preferences)
+        preferences=json.dumps(preferences, indent=2)
     )
 
 @cache.memoize(timeout=3600)  # Cache for 1 hour
-async def generate_location_recommendations(
+def generate_location_recommendations(
     preferences: Dict,
     new_location: str
 ) -> Dict:
@@ -105,11 +113,18 @@ async def generate_location_recommendations(
     """
     try:
         prompt = create_recommendation_prompt(preferences, new_location)
-        response = await model.generate_content(prompt)
+        response = model.generate_content(prompt)
+        
+        # Extract JSON from the response
+        response_text = response.text.strip()
+        if response_text.startswith('```json'):
+            response_text = response_text[7:-3]  # Remove ```json and ``` markers
+        elif response_text.startswith('```'):
+            response_text = response_text[3:-3]  # Remove ``` markers
         
         # Parse the JSON response
-        recommendations = response.text
-        return eval(recommendations)  # Convert string to dict
+        recommendations = json.loads(response_text)
+        return recommendations
     except Exception as e:
         print(f"Error generating recommendations: {e}")
         return {
@@ -128,7 +143,7 @@ def get_place_description(place_details: Dict) -> str:
     try:
         prompt = f"""
         Create a natural, engaging description of this place based on its details:
-        {str(place_details)}
+        {json.dumps(place_details, indent=2)}
         
         Focus on what makes it unique and why it matches the user's preferences.
         Keep it concise (max 2 paragraphs) but informative.

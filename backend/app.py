@@ -1,142 +1,135 @@
-from dotenv import load_dotenv
-load_dotenv()
-
 # IMPORT THE NECESSARY LIBRARIES
 from flask import Flask, request, jsonify
 
 #ALLOWS FRONTEND/BACKEND COMMUNICATION
 from flask_cors import CORS 
 
+#FIREBASE FOR AUTHENTIFICATION
+import firebase_admin  
+from firebase_admin import credentials
+from backend.firebase.auth import create_user, get_user_by_email
+from backend.firebase.firestore import save_user_profile, get_user_profile
+import requests
+
 #GOOGLE MAPS 
-from services.google_maps import get_place_details, search_places
-from services.cache import cache
-from routes.location_routes import location_routes
-from routes.takeout_routes import takeout_routes
-from routes.location_share_routes import location_share_routes
+from backend.services.google_maps import get_place_details, search_places
 
 import os 
+# LOADING VARIABLES FROM THE .ENV FILE 
+from dotenv import load_dotenv 
+from backend.services.cache import cache
+from backend.routes.upload import upload_bp
 
-def create_app(testing=False):
-    app = Flask(__name__)
-    
-    # Configure CORS (bulletproof for local dev)
-    CORS(app, resources={r"/*": {
-        "origins": ["http://localhost:3000"],
-        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        "allow_headers": ["Content-Type", "Authorization"]
-    }})
-    
-    # Initialize Firebase Admin SDK only in non-testing mode
-    if not testing:
-        import firebase_admin  
-        from firebase_admin import auth, credentials
-        from firebase.auth import create_user, get_user_by_email
-        from firebase.firestore import save_user_profile, get_user_profile
-        
-        cred = credentials.Certificate('firebase\serviceAccountkey.json')
-        try:
-            firebase_admin.initialize_app(cred)
-        except ValueError:
-            # App already initialized
-            pass
-    
-    # Initialize cache with appropriate configuration
-    if testing:
-        app.config['CACHE_TYPE'] = 'SimpleCache'
-    else:
-        app.config['CACHE_TYPE'] = 'redis'
-        app.config['CACHE_REDIS_URL'] = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
-    
-    cache.init_app(app)
-    
-    # Register blueprints
-    app.register_blueprint(location_routes, url_prefix='/api/locations')
-    app.register_blueprint(takeout_routes)
-    app.register_blueprint(location_share_routes, url_prefix='/api/location')
-    
-    # --------------------------
-    #AUTHENTIFICATION ROUTES
-    # --------------------------
-    @app.route('/signup', methods=['POST'])
-    def signup():
-        data = request.get_json()
-        email = data.get('email')
-        password = data.get('password')
-        
-        try:
-            user = create_user(email, password)
-            return jsonify(user), 201
-        except Exception as e:
-            return jsonify({"error": str(e)}), 400
+from backend.scripts.analyze_n_rec import analyze_and_recommend
 
-    # This login checks whether or not the user exists, password verification must be done in the frontend
-    @app.route('/login', methods=['POST'])
-    def login():
-        data = request.get_json()
-        email = data.get('email')
-        
-        try:
-            user = get_user_by_email(email)
-            return jsonify(user), 200
-        except Exception as e:
-            return jsonify({"error": str(e)}), 404
+load_dotenv()
 
-    # --------------------------
-    #PROFILE ROUTES
-    # --------------------------
-    @app.route('/profile', methods=['POST'])
-    def save_profile():
-        data = request.get_json()
-        uid = data.get('uid')
-        profile = data.get('profile')
-        
-        try:
-            save_user_profile(uid, profile)
-            return jsonify({"message": "Profile saved"}), 200
-        except Exception as e:
-            return jsonify({"error": str(e)}), 500
+app = Flask(__name__)
+app.register_blueprint(upload_bp)
+cache.init_app(app)
+CORS(app)
 
-    @app.route('/profile/<uid>', methods=['GET'])
-    def get_profile(uid):
-        try:
-            profile = get_user_profile(uid)
-            if profile:
-                return jsonify(profile), 200
-            else:
-                return jsonify({"error": "Profile not found"}), 404
-        except Exception as e:
-            return jsonify({"error": str(e)}), 500
-
-    # --------------------------
-    #GOOGLE MAPS ROUTES
-    # --------------------------  
-    @app.route('/place-details', methods=['GET'])
-    def place_details():
-        place_id = request.args.get('place_id')
-        if not place_id:
-            return jsonify({"We need the place id"}), 400
-        
-        details = get_place_details(place_id)
-        return jsonify(details), 200
-
-    @app.route('/search-places', methods=['GET'])
-    def search_places_route():
-        query = request.args.get('query')
-        location = request.args.get('location') 
-        radius = request.args.get('radius', default=5000, type=int)
-        
-        if not query:
-            return jsonify({"empty query"}), 400
-        
-        results = search_places(query, location, radius)
-        return jsonify(results), 200
-
-    @app.route('/health')
-    def health_check():
-        return {'status': 'healthy'}
+# --------------------------
+#AUTHENTIFICATION ROUTES
+# --------------------------
+@app.route('/signup', methods=['POST'])
+def signup():
+    data = request.get_json()
+    email = data.get('email')
+    password = data.get('password')
     
-    return app
+    try:
+        print(email)
+        user = create_user(email, password)
+        print("User Created")
+        return jsonify(user), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    email = data.get('email')
+    password = data.get('password')
+    user = get_user_by_email(email)
+    if "error" in user:
+        return jsonify({"error": "User not found"}), 404
+    try:
+        FIREBASE_KEY = os.getenv('FIREBASE_WEB_API_KEY')
+        response = requests.post(
+            f"https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={FIREBASE_KEY}",
+            json={"email": email, "password": password, "returnSecureToken": True}
+        ).json()
+        if 'error' in response:
+            return jsonify({"error": response['error']['message']}), 401
+
+        return jsonify({
+            "uid": user["uid"],
+            "email": email,
+            "token": response['idToken']  
+        }), 200
+    except Exception as e:
+        return jsonify({"error": "Login failed"}), 500
+
+# --------------------------
+#PROFILE ROUTES
+# --------------------------
+@app.route('/profile', methods=['POST'])
+def save_profile():
+    data = request.get_json()
+    uid = data.get('uid')
+    profile = data.get('profile')
+    
+    try:
+        save_user_profile(uid, profile)
+        return jsonify({"message": "Profile saved"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/profile/<uid>', methods=['GET'])
+def get_profile(uid):
+    try:
+        profile = get_user_profile(uid)
+        if profile:
+            return jsonify(profile), 200
+        else:
+            return jsonify({"error": "Profile not found"}), 404
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# --------------------------
+#GOOGLE MAPS ROUTES
+# --------------------------  
+@app.route('/place-details', methods=['GET'])
+def place_details():
+    place_id = request.args.get('place_id')
+    if not place_id:
+        return jsonify({"We need the place id"}), 400
+    
+    details = get_place_details(place_id)
+    return jsonify(details), 200
+
+@app.route('/search-places', methods=['GET'])
+def search_places_route():
+    query = request.args.get('query')
+    location = request.args.get('location') 
+    radius = request.args.get('radius', default=5000, type=int)
+    
+    if not query:
+        return jsonify({"empty query"}), 400
+    
+    results = search_places(query, location, radius)
+    return jsonify(results), 200
+
+@app.route("/recommend", methods=["POST"])
+def recommend():
+    data = request.get_json()
+    takeout_path = data["path"]
+    city = data["city"]
+
+    results = analyze_and_recommend(takeout_path, city)
+    return jsonify(results)
 
 if __name__ == '__main__':
-    app = create_app()
-    app.run(debug=True, port=5000)
+    app.run() 

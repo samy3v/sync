@@ -7,7 +7,7 @@ import os
 from dotenv import load_dotenv 
 
 load_dotenv()
-cred = credentials.Certificate(os.getenv("FIREBASE_SERVICE_ACCOUNT_KEY"))
+cred = credentials.Certificate('backend/serviceAccountKey.json')
 firebase_admin.initialize_app(cred)
 
 db = firestore.client()

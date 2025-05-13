@@ -1,12 +1,13 @@
 import pytest
-from services.google_maps import (
+from backend.services.google_maps import (
     get_place_details,
     search_places,
+    get_user_search_history,
     get_place_recommendations,
     calculate_distances,
     geocode_address
 )
-from services.cache import cached_response
+from backend.services.cache import cached_response
 
 def test_get_place_details(mock_gmaps):
     """Test getting place details."""

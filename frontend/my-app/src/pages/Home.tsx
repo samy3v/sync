@@ -10,6 +10,9 @@ export default function HomePage() {
     <div className="homepage">
       {/* Navigation bar with Login and Sign Up buttons */}
       <div className="navbar">
+        <Link to="/upload-takeout">
+          <button className="nav-btn">Upload Takeout</button>
+        </Link>
         <Link to="/Login">
           <button className="nav-btn">Login</button>
         </Link>

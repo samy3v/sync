@@ -1,130 +1,34 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Places.css";
 
 type Place = {
   name: string;
-  openHours: string;
   address: string;
-  contact: string;
-  imageUrl: string;
+  rating?: number;
+  place_id: string;
+  types?: string[];
+  photos?: string[];
 };
 
-type PlaceCategory = {
-  type: string;
-  places: Place[];
+type RecommendationResponse = {
+  recommended_searches: string[];
+  place_types: string[];
+  areas_to_explore: string[];
+  local_adaptations: string[];
 };
-
-const data: PlaceCategory[] = [
-  {
-    type: "Grocery Stores",
-    places: [
-      {
-        name: "Fresh Market",
-        openHours: "8 AM - 9 PM",
-        address: "123 Main St",
-        contact: "555-1234",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Green Grocers",
-        openHours: "9 AM - 10 PM",
-        address: "456 Oak Ave",
-        contact: "555-5678",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Organic Mart",
-        openHours: "7 AM - 8 PM",
-        address: "789 Pine Rd",
-        contact: "555-9101",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-    ],
-  },
-  {
-    type: "Restaurants",
-    places: [
-      {
-        name: "Pasta Palace",
-        openHours: "11 AM - 11 PM",
-        address: "111 Italian St",
-        contact: "555-2020",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Sushi World",
-        openHours: "12 PM - 10 PM",
-        address: "222 Ocean Blvd",
-        contact: "555-3030",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Burger Barn",
-        openHours: "10 AM - 12 AM",
-        address: "333 Grill Ave",
-        contact: "555-4040",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-    ],
-  },
-  {
-    type: "Gyms",
-    places: [
-      {
-        name: "Iron Temple",
-        openHours: "5 AM - 11 PM",
-        address: "123 Muscle Ln",
-        contact: "555-5050",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Cardio Central",
-        openHours: "6 AM - 10 PM",
-        address: "456 Fit St",
-        contact: "555-6060",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Wellness Hub",
-        openHours: "7 AM - 9 PM",
-        address: "789 Healthy Way",
-        contact: "555-7070",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-    ],
-  },
-  {
-    type: "Coffee Places",
-    places: [
-      {
-        name: "Daily Brew",
-        openHours: "6 AM - 6 PM",
-        address: "101 Bean St",
-        contact: "555-8080",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Espresso Lane",
-        openHours: "7 AM - 7 PM",
-        address: "202 Roast Rd",
-        contact: "555-9090",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-      {
-        name: "Latte Love",
-        openHours: "8 AM - 8 PM",
-        address: "303 Steam Ave",
-        contact: "555-1111",
-        imageUrl: "https://via.placeholder.com/200",
-      },
-    ],
-  },
-];
 
 const STORAGE_KEY = "heartedPlaces";
 
 export default function Recommendation() {
+  const location = useLocation();
+  const [city, setCity] = useState("");
+  const [recommendations, setRecommendations] = useState<Place[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(
+    location.state?.message || null
+  );
   const [savedPlaces, setSavedPlaces] = useState<Record<string, boolean>>(() => {
     try {
       const json = localStorage.getItem(STORAGE_KEY);
@@ -134,15 +38,112 @@ export default function Recommendation() {
     }
   });
 
+  const [recommendedSearches, setRecommendedSearches] = useState<string[]>([]);
+  const [areasToExplore, setAreasToExplore] = useState<string[]>([]);
+  const [localTips, setLocalTips] = useState<string[]>([]);
+  const [placeTypes, setPlaceTypes] = useState<string[]>([]);
+
+  useEffect(() => {
+    console.log("State updated:", {
+      recommendedSearches,
+      areasToExplore,
+      localTips,
+      placeTypes
+    });
+  }, [recommendedSearches, areasToExplore, localTips, placeTypes]);
+
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPlaces));
   }, [savedPlaces]);
 
-  const toggleHeart = (name: string) => {
+  useEffect(() => {
+    if (successMessage) {
+      const timer = setTimeout(() => {
+        setSuccessMessage(null);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [successMessage]);
+
+  useEffect(() => {
+    console.log("Recommendations state updated:", recommendations);
+  }, [recommendations]);
+
+  const toggleHeart = (placeId: string) => {
     setSavedPlaces(prev => ({
       ...prev,
-      [name]: !prev[name],
+      [placeId]: !prev[placeId],
     }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!city.trim()) return;
+
+    setLoading(true);
+    setError(null);
+    try {
+      const profileResponse = await fetch("http://localhost:5000/profile/test_user");
+      if (!profileResponse.ok) {
+        throw new Error("Failed to get user profile");
+      }
+      const profile = await profileResponse.json();
+
+      const response = await fetch("http://localhost:5000/recommend", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          city: city.trim(),
+          path: "test_user",
+          preferences: profile.preferences || {},
+          visited: profile.places || []
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to get recommendations");
+      }
+
+      const responseText = await response.text();
+      console.log("Raw response text:", responseText);
+
+      const data = JSON.parse(responseText);
+      console.log("Parsed response data:", data);
+
+      // Extract recommendations from the response
+      const recommendations = data.recommendations || {};
+      console.log("Recommendations:", recommendations);
+
+      // Update states with the correct data
+      setRecommendedSearches(recommendations.recommended_searches || []);
+      setAreasToExplore(recommendations.areas_to_explore || []);
+      setLocalTips(recommendations.local_adaptations || []);
+      setPlaceTypes(recommendations.place_types || []);
+
+      console.log("State after update:", {
+        recommendedSearches: recommendations.recommended_searches,
+        areasToExplore: recommendations.areas_to_explore,
+        localTips: recommendations.local_adaptations,
+        placeTypes: recommendations.place_types
+      });
+
+      // Force a re-render
+      setTimeout(() => {
+        console.log("State after timeout:", {
+          recommendedSearches,
+          areasToExplore,
+          localTips,
+          placeTypes
+        });
+      }, 100);
+    } catch (err: any) {
+      console.error("Error fetching recommendations:", err);
+      setError(err.message || "Failed to get recommendations");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -151,33 +152,97 @@ export default function Recommendation() {
         Saved
       </Link>
 
-      {data.map(category => (
-        <div key={category.type} className="category-section">
-          <h2>{category.type}</h2>
-          {category.places.map(place => (
-            <div key={place.name} className="place-block">
-              {/* per‑item heart button */}
-              <button
-                className={`heart-button ${savedPlaces[place.name] ? "saved" : ""}`}
-                onClick={() => toggleHeart(place.name)}
-                aria-label={savedPlaces[place.name] ? "Unsave" : "Save"}
-              >
-                {savedPlaces[place.name] ? "♥" : "♡"}
-              </button>
+      {successMessage && (
+        <div className="success-message">
+          {successMessage}
+        </div>
+      )}
 
-              <div className="place-info">
-                <h3>{place.name}</h3>
-                <p><strong>Hours:</strong> {place.openHours}</p>
-                <p><strong>Address:</strong> {place.address}</p>
-                <p><strong>Contact:</strong> {place.contact}</p>
-              </div>
-              <div className="place-image">
-                <img src={place.imageUrl} alt={place.name} />
+      <form onSubmit={handleSubmit} className="city-form">
+        <div className="input-group">
+          <input
+            type="text"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            placeholder="Enter a city name"
+            className="city-input"
+          />
+          <button type="submit" disabled={loading} className="search-button">
+            {loading ? "Searching..." : "Get Recommendations"}
+          </button>
+        </div>
+      </form>
+
+      {error && <div className="error-message">{error}</div>}
+
+      <div className="recommendations-section">
+        <h2>Suggestions for {city}</h2>
+        
+        {recommendedSearches.length > 0 && (
+          <div className="recommendation-category">
+            <h3>Recommended Searches</h3>
+            <div className="tags-container">
+              {recommendedSearches.map((search, index) => (
+                <span key={index} className="tag">{search}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {areasToExplore.length > 0 && (
+          <div className="recommendation-category">
+            <h3>Areas to Explore</h3>
+            <div className="tags-container">
+              {areasToExplore.map((area, index) => (
+                <span key={index} className="tag">{area}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {localTips.length > 0 && (
+          <div className="recommendation-category">
+            <h3>Local Tips</h3>
+            <div className="tags-container">
+              {localTips.map((tip, index) => (
+                <span key={index} className="tag">{tip}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {placeTypes.length > 0 && (
+          <div className="recommendation-category">
+            <h3>Recommended Place Types</h3>
+            <div className="tags-container">
+              {placeTypes.map((type, index) => (
+                <span key={index} className="tag">{type}</span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {recommendations.length > 0 && (
+        <div className="recommendations-section">
+          <h2>Top Places</h2>
+          {recommendations.map((place) => (
+            <div key={place.place_id} className="place-card">
+              {place.photos?.[0] && (
+                <img src={place.photos[0]} alt={place.name} className="place-photo" />
+              )}
+              <div className="place-details">
+                <h4>{place.name}</h4>
+                <p>{place.address}</p>
+                {place.rating && <p>⭐ {place.rating}</p>}
+                <button onClick={() => toggleHeart(place.place_id)}>
+                  {savedPlaces[place.place_id] ? "💖" : "🤍"}
+                </button>
               </div>
             </div>
           ))}
         </div>
-      ))}
+      )}
     </div>
   );
 }

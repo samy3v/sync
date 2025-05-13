@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 const cardStyle: React.CSSProperties = {
   width: '100vw',
@@ -48,6 +49,7 @@ const errorStyle: React.CSSProperties = {
 };
 
 const UploadTakeout: React.FC = () => {
+  const navigate = useNavigate();
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [result, setResult] = useState<any>(null);
@@ -90,14 +92,28 @@ const UploadTakeout: React.FC = () => {
     setResult(null);
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("uid", "test_user"); // TODO: Replace with actual user ID from auth
+
     try {
-      const res = await fetch("http://localhost:5000/api/takeout/upload", {
+      const res = await fetch("http://localhost:5000/upload_takeout", {
         method: "POST",
         body: formData,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Upload failed");
+      }
       const data = await res.json();
-      setResult(data.user_profile);
+      setResult(data);
+      
+      // Show success message and redirect after 2 seconds
+      setTimeout(() => {
+        navigate("/recommendations", { 
+          state: { 
+            message: "Upload successful! Enter a city to get personalized recommendations." 
+          }
+        });
+      }, 2000);
     } catch (err: any) {
       setError(err.message || "Unknown error");
     } finally {

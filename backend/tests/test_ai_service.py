@@ -1,10 +1,15 @@
 """Tests for the AI service."""
 import pytest
 from unittest.mock import patch, MagicMock
-from services.ai_service import (
+from backend.services.ai_service import (
     analyze_user_preferences,
     generate_location_recommendations,
-    get_place_description
+    get_place_description,
+    recommend_places,
+    extract_favorites,
+    extract_sentiments,
+    extract_time_of_day_prefs,
+    extract_city_trends
 )
 
 @pytest.fixture
