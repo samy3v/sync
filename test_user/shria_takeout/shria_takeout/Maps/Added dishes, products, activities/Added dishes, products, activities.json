@@ -1,0 +1,53 @@
+{
+  "contributions": [
+    {
+      "type": "dish",
+      "name": "Vegan Avocado Toast",
+      "place": "Toast Cafe",
+      "address": "123 Main St, Berkeley, CA",
+      "date_added": "2023-11-10T09:15:00Z"
+    },
+    {
+      "type": "product",
+      "name": "Eco-Friendly Water Bottle",
+      "place": "Green Goods Store",
+      "address": "456 Greenway, Oakland, CA",
+      "date_added": "2023-11-12T13:30:00Z"
+    },
+    {
+      "type": "activity",
+      "name": "Kayaking",
+      "place": "Lake Merritt Boathouse",
+      "address": "568 Bellevue Ave, Oakland, CA",
+      "date_added": "2023-11-14T15:00:00Z"
+    },
+    {
+      "type": "dish",
+      "name": "Deep Dish Pizza",
+      "place": "Lou Malnati's",
+      "address": "805 S State St, Chicago, IL",
+      "date_added": "2024-01-11T20:00:00Z"
+    },
+    {
+      "type": "product",
+      "name": "Boston Cream Pie",
+      "place": "Omni Parker House",
+      "address": "60 School St, Boston, MA",
+      "date_added": "2024-02-16T16:30:00Z"
+    },
+    {
+      "type": "activity",
+      "name": "Broadway Show",
+      "place": "Lyric Theatre",
+      "address": "213 W 42nd St, New York, NY",
+      "date_added": "2024-03-04T19:00:00Z"
+    },
+    {
+      "type": "activity",
+      "name": "Hiking",
+      "place": "Runyon Canyon Park",
+      "address": "2000 N Fuller Ave, Los Angeles, CA",
+      "date_added": "2024-05-21T08:30:00Z"
+    }
+  ]
+}

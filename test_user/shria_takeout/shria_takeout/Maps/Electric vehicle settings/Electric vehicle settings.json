@@ -1,0 +1,43 @@
+{
+  "electric_vehicle_profiles": [
+    {
+      "vehicle": "Tesla Model 3",
+      "charging_locations": [
+        {
+          "name": "ChargePoint Station",
+          "address": "789 Elm St, San Francisco, CA",
+          "last_used": "2023-11-20T18:00:00Z"
+        },
+        {
+          "name": "Supercharger Oakland",
+          "address": "500 Broadway, Oakland, CA",
+          "last_used": "2023-11-22T09:00:00Z"
+        }
+      ],
+      "preferred_charging_type": "Fast Charging",
+      "miles_driven": 12000
+    },
+    {
+      "vehicle": "Nissan Leaf",
+      "charging_locations": [
+        {
+          "name": "Blink Charging Station",
+          "address": "1010 Market St, San Francisco, CA",
+          "last_used": "2023-11-25T14:30:00Z"
+        },
+        {
+          "name": "Volta Charging Chicago",
+          "address": "600 N Clark St, Chicago, IL",
+          "last_used": "2024-01-10T12:00:00Z"
+        },
+        {
+          "name": "ChargePoint Boston",
+          "address": "1 Federal St, Boston, MA",
+          "last_used": "2024-02-16T08:00:00Z"
+        }
+      ],
+      "preferred_charging_type": "Level 2",
+      "miles_driven": 8000
+    }
+  ]
+}

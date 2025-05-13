@@ -1,0 +1,164 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          -87.6680752,
+          41.9042347
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-08-19T22:09:31.810242Z",
+        "five_star_rating_published": 5,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x9d4f67d80237715",
+        "location": {
+          "address": "1238 N Milwaukee Ave, Chicago, IL 60622, United States",
+          "country_code": "US",
+          "name": "Gorilla Sushi Wicker Park"
+        },
+        "review_text": "Amazing sushi and super friendly staff! Highly recommend the spicy tuna roll.",
+        "questions": [
+          {
+            "question": "Food",
+            "answer": "Delicious and fresh."
+          }
+        ]
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          -87.6244212,
+          41.8827021
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-07-10T18:45:00.000Z",
+        "five_star_rating_published": 4,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x1a2b3c4d5e6f7g8h",
+        "location": {
+          "address": "201 E Randolph St, Chicago, IL 60601, United States",
+          "country_code": "US",
+          "name": "Millennium Park"
+        },
+        "review_text": "Beautiful park with lots of art and music events. Gets crowded on weekends but worth a visit!",
+        "questions": []
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          -87.687697,
+          41.910934
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-06-22T13:20:00.000Z",
+        "five_star_rating_published": 2,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xabcdef1234567890",
+        "location": {
+          "address": "1555 N Damen Ave, Chicago, IL 60622, United States",
+          "country_code": "US",
+          "name": "The Bongo Room"
+        },
+        "review_text": "Service was slow and my order was wrong, but the pancakes were delicious.",
+        "questions": []
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          -71.060511,
+          42.355433
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-02-15T07:50:00.000Z",
+        "five_star_rating_published": 5,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x123boston",
+        "location": {
+          "address": "225 Franklin St, Boston, MA 02110, United States",
+          "country_code": "US",
+          "name": "Equinox Gym"
+        },
+        "review_text": "Super clean gym and friendly staff. Early mornings are the best time to work out!",
+        "questions": []
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          -118.338661,
+          34.117662
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-05-21T08:35:00.000Z",
+        "five_star_rating_published": 4,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xrunyon",
+        "location": {
+          "address": "2000 N Fuller Ave, Los Angeles, CA 90046, United States",
+          "country_code": "US",
+          "name": "Runyon Canyon Park"
+        },
+        "review_text": "Great hiking spot with amazing views of LA. Gets hot by noon, so go early!",
+        "questions": []
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          -87.627815,
+          41.869561
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-01-10T11:10:00.000Z",
+        "five_star_rating_published": 3,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xartic",
+        "location": {
+          "address": "111 S Michigan Ave, Chicago, IL 60603, United States",
+          "country_code": "US",
+          "name": "Art Institute of Chicago"
+        },
+        "review_text": "Beautiful museum, but a bit overpriced and very crowded on weekends.",
+        "questions": []
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          -97.736572,
+          30.268251
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "date": "2024-04-12T21:05:00.000Z",
+        "five_star_rating_published": 1,
+        "google_maps_url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xstubbs",
+        "location": {
+          "address": "801 Red River St, Austin, TX 78701, United States",
+          "country_code": "US",
+          "name": "Stubb's Bar-B-Q"
+        },
+        "review_text": "Food was cold and service was terrible. Would not recommend for concerts or dinner.",
+        "questions": []
+      },
+      "type": "Feature"
+    }
+  ]
+}

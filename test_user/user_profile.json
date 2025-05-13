@@ -1,0 +1,302 @@
+{
+  "favorites": {
+    "favorite_activities": [
+      "activity",
+      "dish",
+      "product"
+    ],
+    "favorite_places": [
+      "Blue Bottle Coffee",
+      "Lake Merritt Park",
+      "Shiba Sushi"
+    ]
+  },
+  "sentiments": {
+    "sentiment_summary": {
+      "positive": 4,
+      "negative": 1,
+      "neutral": 2
+    },
+    "sample_reviews": [
+      "Amazing sushi and super friendly staff! Highly recommend the spicy tuna roll.",
+      "Beautiful park with lots of art and music events. Gets crowded on weekends but worth a visit!",
+      "Service was slow and my order was wrong, but the pancakes were delicious.",
+      "Super clean gym and friendly staff. Early mornings are the best time to work out!",
+      "Great hiking spot with amazing views of LA. Gets hot by noon, so go early!"
+    ]
+  },
+  "time_of_day_preferences": {
+    "time_of_day_counts": {
+      "morning": 11,
+      "afternoon": 4,
+      "evening": 7,
+      "night": 0
+    },
+    "top_time_of_day": "morning"
+  },
+  "city_trends": {
+    "top_cities": [
+      "Oakland",
+      "Champaign",
+      "Chicago"
+    ],
+    "city_summary": {
+      "Oakland": {
+        "visit_count": 7,
+        "top_places": [
+          "Blue Bottle Coffee",
+          "Lake Merritt Park",
+          "Shiba Sushi"
+        ]
+      },
+      "Chicago": {
+        "visit_count": 2,
+        "top_places": [
+          "Art Institute of Chicago",
+          "Deep Dish Pizza"
+        ]
+      },
+      "Boston": {
+        "visit_count": 2,
+        "top_places": [
+          "Equinox Gym",
+          "Boston Cream Pie"
+        ]
+      },
+      "New York": {
+        "visit_count": 2,
+        "top_places": [
+          "WeWork Times Square",
+          "Broadway Show"
+        ]
+      },
+      "Austin": {
+        "visit_count": 1,
+        "top_places": [
+          "Stubb's Bar-B-Q"
+        ]
+      },
+      "Los Angeles": {
+        "visit_count": 2,
+        "top_places": [
+          "Dodger Stadium",
+          "Hiking"
+        ]
+      },
+      "Berkeley": {
+        "visit_count": 1,
+        "top_places": [
+          "Vegan Avocado Toast"
+        ]
+      },
+      "Champaign": {
+        "visit_count": 5,
+        "top_places": [
+          "County Market",
+          "Murphy's Pub",
+          "ARC Gym"
+        ]
+      }
+    }
+  },
+  "places": [
+    {
+      "name": "Blue Bottle Coffee",
+      "category": "Cafe",
+      "address": "300 Webster St, Oakland, CA 94607",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-12-01T09:30:00Z"
+      ]
+    },
+    {
+      "name": "Lake Merritt Park",
+      "category": "Park",
+      "address": "568 Bellevue Ave, Oakland, CA 94610",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-12-02T10:00:00Z"
+      ]
+    },
+    {
+      "name": "Shiba Sushi",
+      "category": "Restaurant",
+      "address": "3770 Piedmont Ave, Oakland, CA 94611",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-12-03T19:00:00Z"
+      ]
+    },
+    {
+      "name": "Grand Lake Theatre",
+      "category": "Movie Theater",
+      "address": "3200 Grand Ave, Oakland, CA 94610",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-12-04T20:00:00Z"
+      ]
+    },
+    {
+      "name": "Whole Foods Market",
+      "category": "Grocery Store",
+      "address": "230 Bay Pl, Oakland, CA 94612",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-12-05T17:30:00Z"
+      ]
+    },
+    {
+      "name": "Art Institute of Chicago",
+      "category": "Museum",
+      "address": "111 S Michigan Ave, Chicago, IL 60603",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-01-10T11:00:00Z"
+      ]
+    },
+    {
+      "name": "Equinox Gym",
+      "category": "Gym",
+      "address": "225 Franklin St, Boston, MA 02110",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-02-15T07:45:00Z"
+      ]
+    },
+    {
+      "name": "WeWork Times Square",
+      "category": "Coworking Space",
+      "address": "1460 Broadway, New York, NY 10036",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-03-03T14:15:00Z"
+      ]
+    },
+    {
+      "name": "Stubb's Bar-B-Q",
+      "category": "Bar & Grill",
+      "address": "801 Red River St, Austin, TX 78701",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-04-12T21:00:00Z"
+      ]
+    },
+    {
+      "name": "Dodger Stadium",
+      "category": "Sports Venue",
+      "address": "1000 Vin Scully Ave, Los Angeles, CA 90012",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-05-20T19:30:00Z"
+      ]
+    },
+    {
+      "name": "Vegan Avocado Toast",
+      "category": "dish",
+      "address": "123 Main St, Berkeley, CA",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-11-10T09:15:00Z"
+      ]
+    },
+    {
+      "name": "Eco-Friendly Water Bottle",
+      "category": "product",
+      "address": "456 Greenway, Oakland, CA",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-11-12T13:30:00Z"
+      ]
+    },
+    {
+      "name": "Kayaking",
+      "category": "activity",
+      "address": "568 Bellevue Ave, Oakland, CA",
+      "visit_count": 1,
+      "timestamps": [
+        "2023-11-14T15:00:00Z"
+      ]
+    },
+    {
+      "name": "Deep Dish Pizza",
+      "category": "dish",
+      "address": "805 S State St, Chicago, IL",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-01-11T20:00:00Z"
+      ]
+    },
+    {
+      "name": "Boston Cream Pie",
+      "category": "product",
+      "address": "60 School St, Boston, MA",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-02-16T16:30:00Z"
+      ]
+    },
+    {
+      "name": "Broadway Show",
+      "category": "activity",
+      "address": "213 W 42nd St, New York, NY",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-03-04T19:00:00Z"
+      ]
+    },
+    {
+      "name": "Hiking",
+      "category": "activity",
+      "address": "2000 N Fuller Ave, Los Angeles, CA",
+      "visit_count": 1,
+      "timestamps": [
+        "2024-05-21T08:30:00Z"
+      ]
+    },
+    {
+      "name": "County Market",
+      "category": null,
+      "address": "331 E Stoughton St, Champaign, IL",
+      "visit_count": 1,
+      "timestamps": [
+        "1691425200000"
+      ]
+    },
+    {
+      "name": "Murphy's Pub",
+      "category": null,
+      "address": "604 E Green St, Champaign, IL",
+      "visit_count": 1,
+      "timestamps": [
+        "1691511600000"
+      ]
+    },
+    {
+      "name": "ARC Gym",
+      "category": null,
+      "address": "201 E Peabody Dr, Champaign, IL",
+      "visit_count": 1,
+      "timestamps": [
+        "1691598000000"
+      ]
+    },
+    {
+      "name": "Krannert Art Museum",
+      "category": null,
+      "address": "500 E Peabody Dr, Champaign, IL",
+      "visit_count": 1,
+      "timestamps": [
+        "1691684400000"
+      ]
+    },
+    {
+      "name": "Target",
+      "category": null,
+      "address": "603 E Green St, Champaign, IL",
+      "visit_count": 1,
+      "timestamps": [
+        "1691770800000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+    "timelineObjects": [
+      {
+        "placeVisit": {
+          "centerLatE7": 408017000,
+          "centerLngE7": -879540000,
+          "duration": {
+            "startTimestampMs": "1691425200000",
+            "endTimestampMs": "1691428800000"
+          },
+          "locationConfidence": 80,
+          "placeConfidence": "HIGH",
+          "editConfirmationStatus": "CONFIRMED",
+          "lastEditedTimestamp": "2023-08-07T14:13:11.092Z",
+          "location": {
+            "latitudeE7": 408017000,
+            "longitudeE7": -879540000,
+            "placeId": "ChIJzZ3RpR5ZhYAR2FUVR_2aSb0",
+            "address": "331 E Stoughton St, Champaign, IL",
+            "name": "County Market"
+          },
+          "placeVisitType": "SINGLE_PLACE",
+          "placeVisitImportance": "MAIN",
+          "placeVisitLevel": 1
+        }
+      },
+      {
+        "placeVisit": {
+          "centerLatE7": 408030123,
+          "centerLngE7": -879630456,
+          "duration": {
+            "startTimestampMs": "1691511600000",
+            "endTimestampMs": "1691515200000"
+          },
+          "locationConfidence": 74,
+          "placeConfidence": "MEDIUM",
+          "editConfirmationStatus": "NOT_CONFIRMED",
+          "lastEditedTimestamp": "2023-08-08T12:00:00.000Z",
+          "location": {
+            "latitudeE7": 408030123,
+            "longitudeE7": -879630456,
+            "placeId": "ChIJbSsjk6yZhYARjT0YuFlQgxg",
+            "address": "604 E Green St, Champaign, IL",
+            "name": "Murphy's Pub"
+          },
+          "placeVisitType": "SINGLE_PLACE",
+          "placeVisitImportance": "MAIN",
+          "placeVisitLevel": 1
+        }
+      },
+      {
+        "placeVisit": {
+          "centerLatE7": 408015500,
+          "centerLngE7": -879650700,
+          "duration": {
+            "startTimestampMs": "1691598000000",
+            "endTimestampMs": "1691600700000"
+          },
+          "locationConfidence": 90,
+          "placeConfidence": "HIGH",
+          "editConfirmationStatus": "CONFIRMED",
+          "lastEditedTimestamp": "2023-08-09T09:30:00.000Z",
+          "location": {
+            "latitudeE7": 408015500,
+            "longitudeE7": -879650700,
+            "placeId": "ChIJFaL3pR6ZhYARfz1S5KNiDEU",
+            "address": "201 E Peabody Dr, Champaign, IL",
+            "name": "ARC Gym"
+          },
+          "placeVisitType": "SINGLE_PLACE",
+          "placeVisitImportance": "MAIN",
+          "placeVisitLevel": 1
+        }
+      },
+      {
+        "placeVisit": {
+          "centerLatE7": 407990001,
+          "centerLngE7": -879522000,
+          "duration": {
+            "startTimestampMs": "1691684400000",
+            "endTimestampMs": "1691688000000"
+          },
+          "locationConfidence": 65,
+          "placeConfidence": "LOW_CONFIDENCE",
+          "editConfirmationStatus": "NOT_CONFIRMED",
+          "lastEditedTimestamp": "2023-08-10T17:15:11.000Z",
+          "location": {
+            "latitudeE7": 407990001,
+            "longitudeE7": -879522000,
+            "placeId": "ChIJJE4BtNlx5kcRyMNwL--iSEU",
+            "address": "500 E Peabody Dr, Champaign, IL",
+            "name": "Krannert Art Museum"
+          },
+          "placeVisitType": "SINGLE_PLACE",
+          "placeVisitImportance": "TRANSITIONAL",
+          "placeVisitLevel": 1
+        }
+      },
+      {
+        "placeVisit": {
+          "centerLatE7": 408020000,
+          "centerLngE7": -879560000,
+          "duration": {
+            "startTimestampMs": "1691770800000",
+            "endTimestampMs": "1691775300000"
+          },
+          "locationConfidence": 85,
+          "placeConfidence": "HIGH",
+          "editConfirmationStatus": "CONFIRMED",
+          "lastEditedTimestamp": "2023-08-11T11:00:00.000Z",
+          "location": {
+            "latitudeE7": 408020000,
+            "longitudeE7": -879560000,
+            "placeId": "ChIJm7hz8x5ZhYARwMnzAEN2H0I",
+            "address": "603 E Green St, Champaign, IL",
+            "name": "Target"
+          },
+          "placeVisitType": "SINGLE_PLACE",
+          "placeVisitImportance": "MAIN",
+          "placeVisitLevel": 1
+        }
+      }
+    ]
+  }
+  
