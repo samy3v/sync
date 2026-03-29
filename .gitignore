@@ -6,7 +6,8 @@ shria_takeout_zip.zip
 normalized_places.json
 user_profile.json
 
-# IDE
+# IDE and tools
 .vscode/
 .idea/
+.claude/
 .DS_Store
