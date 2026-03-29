@@ -1,9 +1,6 @@
-"""
-AI service for analyzing user preferences and generating recommendations using Google's Gemini.
-"""
 import os
 import json
-from typing import Dict, List, Optional
+from typing import Dict, List
 import google.generativeai as genai
 from functools import lru_cache
 from .cache import cache

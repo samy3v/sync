@@ -1,10 +1,7 @@
-#FIREBASE FOR AUTHENTIFICATION
-import firebase_admin  
+import firebase_admin
 from firebase_admin import firestore, credentials
-
-import os 
-# LOADING VARIABLES FROM THE .ENV FILE 
-from dotenv import load_dotenv 
+import os
+from dotenv import load_dotenv
 
 load_dotenv()
 cred = credentials.Certificate('backend/serviceAccountKey.json')

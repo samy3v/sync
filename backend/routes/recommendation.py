@@ -14,7 +14,6 @@ def recommend():
     user_path = data['path']
 
     try:
-        # Get user preferences from Firestore
         user_doc = db.collection("users").document(user_path).get()
         if not user_doc.exists:
             return jsonify({'error': 'User not found'}), 404
@@ -23,13 +22,11 @@ def recommend():
         preferences = user_data.get('preferences', {})
         visited = user_data.get('visited', [])
 
-        # Get recommendations based on preferences and visited places
         recommendations = get_recommendations(city, preferences, visited)
-        
+
         return jsonify({
             'recommendations': recommendations,
             'message': f'Found {len(recommendations)} recommendations for {city}'
         })
-
     except Exception as e:
-        return jsonify({'error': str(e)}), 500 
+        return jsonify({'error': str(e)}), 500

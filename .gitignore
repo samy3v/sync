@@ -1,0 +1,12 @@
+# Test data and personal exports
+test_user/
+backup_files/
+shria_takeout/
+shria_takeout_zip.zip
+normalized_places.json
+user_profile.json
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

@@ -1,5 +1,3 @@
-backend/.env 
-
 # Environment variables and secrets
 .env
 .env.*
@@ -58,3 +56,9 @@ venv.bak/
 *.log
 logs/
 log/
+
+# Backup and test files
+backup_files/
+shria_takeout/
+shria_takeout_zip.zip
+test_user/

@@ -1,15 +1,9 @@
-"""Tests for the AI service."""
 import pytest
 from unittest.mock import patch, MagicMock
 from backend.services.ai_service import (
     analyze_user_preferences,
     generate_location_recommendations,
     get_place_description,
-    recommend_places,
-    extract_favorites,
-    extract_sentiments,
-    extract_time_of_day_prefs,
-    extract_city_trends
 )
 
 @pytest.fixture
@@ -53,10 +47,8 @@ def mock_preferences():
         "rating_threshold": 4.0
     }
 
-@pytest.mark.asyncio
-async def test_analyze_user_preferences(mock_search_history, mock_favorite_places):
-    with patch('google.generativeai.GenerativeModel') as mock_model:
-        # Mock Gemini response
+def test_analyze_user_preferences(mock_search_history, mock_favorite_places):
+    with patch('backend.services.ai_service.model') as mock_model:
         mock_response = MagicMock()
         mock_response.text = """{
             "preferred_place_types": ["cafe", "restaurant"],
@@ -67,19 +59,17 @@ async def test_analyze_user_preferences(mock_search_history, mock_favorite_place
             "location_preferences": ["campus area"],
             "rating_threshold": 4.0
         }"""
-        mock_model.return_value.generate_content.return_value = mock_response
+        mock_model.generate_content.return_value = mock_response
 
-        result = await analyze_user_preferences(mock_search_history, mock_favorite_places)
-        
+        result = analyze_user_preferences(mock_search_history, mock_favorite_places)
+
         assert isinstance(result, dict)
         assert "preferred_place_types" in result
         assert "price_range" in result
         assert len(result["preferred_cuisines"]) > 0
 
-@pytest.mark.asyncio
-async def test_generate_location_recommendations(mock_preferences):
-    with patch('google.generativeai.GenerativeModel') as mock_model:
-        # Mock Gemini response
+def test_generate_location_recommendations(mock_preferences):
+    with patch('backend.services.ai_service.model') as mock_model:
         mock_response = MagicMock()
         mock_response.text = """{
             "recommended_searches": ["best cafes in seattle", "japanese restaurants downtown"],
@@ -87,20 +77,20 @@ async def test_generate_location_recommendations(mock_preferences):
             "areas_to_explore": ["Capitol Hill", "Downtown"],
             "local_adaptations": ["Try local coffee roasters", "Visit Pike Place Market"]
         }"""
-        mock_model.return_value.generate_content.return_value = mock_response
+        mock_model.generate_content.return_value = mock_response
 
-        result = await generate_location_recommendations(mock_preferences, "Seattle")
-        
+        result = generate_location_recommendations(mock_preferences, "Seattle")
+
         assert isinstance(result, dict)
         assert "recommended_searches" in result
         assert "areas_to_explore" in result
         assert len(result["recommended_searches"]) > 0
 
 def test_get_place_description():
-    with patch('google.generativeai.GenerativeModel') as mock_model:
+    with patch('backend.services.ai_service.model') as mock_model:
         mock_response = MagicMock()
         mock_response.text = "A cozy cafe perfect for studying with excellent coffee and quiet atmosphere."
-        mock_model.return_value.generate_content.return_value = mock_response
+        mock_model.generate_content.return_value = mock_response
 
         place_details = {
             "name": "Cafe Benne",
@@ -113,13 +103,9 @@ def test_get_place_description():
         assert len(result) > 0
 
 def test_error_handling():
-    with patch('google.generativeai.GenerativeModel') as mock_model:
-        mock_model.return_value.generate_content.side_effect = Exception("API Error")
-        
-        place_details = {
-            "name": "Error Cafe",
-            "rating": 4.5
-        }
+    with patch('backend.services.ai_service.model') as mock_model:
+        mock_model.generate_content.side_effect = Exception("API Error")
 
-        result = get_place_description(place_details)
-        assert result == ""  # Should return empty string on error
+        result = analyze_user_preferences([], [])
+        assert isinstance(result, dict)
+        assert result["preferred_place_types"] == []

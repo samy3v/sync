@@ -1,4 +1,4 @@
-import "./SignUp.css"
+import "./Login.css"
 import { useState } from "react"
 import { signInWithPopup } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
@@ -14,7 +14,6 @@ export default function SignUp() {
       try {
         const result = await signInWithPopup(auth, googleProvider);
         const user = result.user;
-        // Save user info to Firestore
         await setDoc(doc(db, "users", user.uid), {
           uid: user.uid,
           displayName: user.displayName,

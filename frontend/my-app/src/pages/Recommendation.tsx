@@ -11,14 +11,8 @@ type Place = {
   photos?: string[];
 };
 
-type RecommendationResponse = {
-  recommended_searches: string[];
-  place_types: string[];
-  areas_to_explore: string[];
-  local_adaptations: string[];
-};
-
-const STORAGE_KEY = "heartedPlaces";
+const SAVED_IDS_KEY = "savedPlaceIds";
+const SAVED_DATA_KEY = "savedPlaceData";
 
 export default function Recommendation() {
   const location = useLocation();
@@ -31,7 +25,7 @@ export default function Recommendation() {
   );
   const [savedPlaces, setSavedPlaces] = useState<Record<string, boolean>>(() => {
     try {
-      const json = localStorage.getItem(STORAGE_KEY);
+      const json = localStorage.getItem(SAVED_IDS_KEY);
       return json ? JSON.parse(json) : {};
     } catch {
       return {};
@@ -44,36 +38,34 @@ export default function Recommendation() {
   const [placeTypes, setPlaceTypes] = useState<string[]>([]);
 
   useEffect(() => {
-    console.log("State updated:", {
-      recommendedSearches,
-      areasToExplore,
-      localTips,
-      placeTypes
-    });
-  }, [recommendedSearches, areasToExplore, localTips, placeTypes]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPlaces));
+    localStorage.setItem(SAVED_IDS_KEY, JSON.stringify(savedPlaces));
   }, [savedPlaces]);
 
   useEffect(() => {
     if (successMessage) {
-      const timer = setTimeout(() => {
-        setSuccessMessage(null);
-      }, 5000);
+      const timer = setTimeout(() => setSuccessMessage(null), 5000);
       return () => clearTimeout(timer);
     }
   }, [successMessage]);
 
-  useEffect(() => {
-    console.log("Recommendations state updated:", recommendations);
-  }, [recommendations]);
-
-  const toggleHeart = (placeId: string) => {
+  const toggleHeart = (place: Place) => {
+    const isSaved = savedPlaces[place.place_id];
     setSavedPlaces(prev => ({
       ...prev,
-      [placeId]: !prev[placeId],
+      [place.place_id]: !isSaved,
     }));
+
+    try {
+      const existing: Record<string, Place> = JSON.parse(
+        localStorage.getItem(SAVED_DATA_KEY) || "{}"
+      );
+      if (isSaved) {
+        delete existing[place.place_id];
+      } else {
+        existing[place.place_id] = place;
+      }
+      localStorage.setItem(SAVED_DATA_KEY, JSON.stringify(existing));
+    } catch { /* ignore storage errors */ }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -83,17 +75,15 @@ export default function Recommendation() {
     setLoading(true);
     setError(null);
     try {
-      const profileResponse = await fetch("http://localhost:5000/profile/test_user");
+      const profileResponse = await fetch(`${process.env.REACT_APP_API_URL}/profile/test_user`);
       if (!profileResponse.ok) {
         throw new Error("Failed to get user profile");
       }
       const profile = await profileResponse.json();
 
-      const response = await fetch("http://localhost:5000/recommend", {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/recommend`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           city: city.trim(),
           path: "test_user",
@@ -106,41 +96,16 @@ export default function Recommendation() {
         throw new Error("Failed to get recommendations");
       }
 
-      const responseText = await response.text();
-      console.log("Raw response text:", responseText);
+      const data = await response.json();
+      const recs = data.recommendations || {};
 
-      const data = JSON.parse(responseText);
-      console.log("Parsed response data:", data);
-
-      // Extract recommendations from the response
-      const recommendations = data.recommendations || {};
-      console.log("Recommendations:", recommendations);
-
-      // Update states with the correct data
-      setRecommendedSearches(recommendations.recommended_searches || []);
-      setAreasToExplore(recommendations.areas_to_explore || []);
-      setLocalTips(recommendations.local_adaptations || []);
-      setPlaceTypes(recommendations.place_types || []);
-
-      console.log("State after update:", {
-        recommendedSearches: recommendations.recommended_searches,
-        areasToExplore: recommendations.areas_to_explore,
-        localTips: recommendations.local_adaptations,
-        placeTypes: recommendations.place_types
-      });
-
-      // Force a re-render
-      setTimeout(() => {
-        console.log("State after timeout:", {
-          recommendedSearches,
-          areasToExplore,
-          localTips,
-          placeTypes
-        });
-      }, 100);
-    } catch (err: any) {
-      console.error("Error fetching recommendations:", err);
-      setError(err.message || "Failed to get recommendations");
+      setRecommendedSearches(recs.recommended_searches || []);
+      setAreasToExplore(recs.areas_to_explore || []);
+      setLocalTips(recs.local_adaptations || []);
+      setPlaceTypes(recs.place_types || []);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed to get recommendations";
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -153,9 +118,7 @@ export default function Recommendation() {
       </Link>
 
       {successMessage && (
-        <div className="success-message">
-          {successMessage}
-        </div>
+        <div className="success-message">{successMessage}</div>
       )}
 
       <form onSubmit={handleSubmit} className="city-form">
@@ -177,7 +140,7 @@ export default function Recommendation() {
 
       <div className="recommendations-section">
         <h2>Suggestions for {city}</h2>
-        
+
         {recommendedSearches.length > 0 && (
           <div className="recommendation-category">
             <h3>Recommended Searches</h3>
@@ -234,9 +197,9 @@ export default function Recommendation() {
               <div className="place-details">
                 <h4>{place.name}</h4>
                 <p>{place.address}</p>
-                {place.rating && <p>⭐ {place.rating}</p>}
-                <button onClick={() => toggleHeart(place.place_id)}>
-                  {savedPlaces[place.place_id] ? "💖" : "🤍"}
+                {place.rating && <p>Rating: {place.rating}</p>}
+                <button onClick={() => toggleHeart(place)}>
+                  {savedPlaces[place.place_id] ? "Saved" : "Save"}
                 </button>
               </div>
             </div>

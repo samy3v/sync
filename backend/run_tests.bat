@@ -1,6 +1,0 @@
-@echo off
-echo Setting up test environment...
-python tests/setup_test_env.py
-
-echo Running Sync Backend Tests...
-python -m pytest tests/ -v --cov=services --cov=routes

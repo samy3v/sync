@@ -1,67 +1,84 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './Places.css';
 
 type Place = {
   name: string;
-  type: string;
-  openHours: string;
   address: string;
-  contact: string;
-  imageUrl: string;
+  rating?: number;
+  place_id: string;
+  types?: string[];
+  photos?: string[];
 };
 
-const savedPlaces: Place[] = [
-  {
-    name: "Green Grocers",
-    type: "Grocery Store",
-    openHours: "9 AM - 10 PM",
-    address: "456 Oak Ave",
-    contact: "555-5678",
-    imageUrl: "https://via.placeholder.com/200",
-  },
-  {
-    name: "Sushi World",
-    type: "Restaurant",
-    openHours: "12 PM - 10 PM",
-    address: "222 Ocean Blvd",
-    contact: "555-3030",
-    imageUrl: "https://via.placeholder.com/200",
-  },
-  {
-    name: "Iron Temple",
-    type: "Gym",
-    openHours: "5 AM - 11 PM",
-    address: "123 Muscle Ln",
-    contact: "555-5050",
-    imageUrl: "https://via.placeholder.com/200",
-  },
-  {
-    name: "Latte Love",
-    type: "Coffee Place",
-    openHours: "8 AM - 8 PM",
-    address: "303 Steam Ave",
-    contact: "555-1111",
-    imageUrl: "https://via.placeholder.com/200",
-  },
-];
+const SAVED_DATA_KEY = "savedPlaceData";
+const SAVED_IDS_KEY = "savedPlaceIds";
 
 export default function Saved() {
+  const [places, setPlaces] = useState<Place[]>([]);
+
+  useEffect(() => {
+    try {
+      const ids: Record<string, boolean> = JSON.parse(
+        localStorage.getItem(SAVED_IDS_KEY) || "{}"
+      );
+      const data: Record<string, Place> = JSON.parse(
+        localStorage.getItem(SAVED_DATA_KEY) || "{}"
+      );
+      const saved = Object.entries(ids)
+        .filter(([_, isSaved]) => isSaved)
+        .map(([id]) => data[id])
+        .filter(Boolean);
+      setPlaces(saved);
+    } catch { /* ignore storage errors */ }
+  }, []);
+
+  const removeSaved = (placeId: string) => {
+    setPlaces(prev => prev.filter(p => p.place_id !== placeId));
+
+    try {
+      const ids = JSON.parse(localStorage.getItem(SAVED_IDS_KEY) || "{}");
+      delete ids[placeId];
+      localStorage.setItem(SAVED_IDS_KEY, JSON.stringify(ids));
+
+      const data = JSON.parse(localStorage.getItem(SAVED_DATA_KEY) || "{}");
+      delete data[placeId];
+      localStorage.setItem(SAVED_DATA_KEY, JSON.stringify(data));
+    } catch { /* ignore storage errors */ }
+  };
+
   return (
-    <div>
-      <h2 className="category-section">Saved Locations</h2>
-      {savedPlaces.map((place, idx) => (
-        <div key={idx} className="place-block">
-          <div className="place-info">
-            <h3>{place.name}</h3>
-            <p><strong>Type:</strong> {place.type}</p>
-            <p><strong>Hours:</strong> {place.openHours}</p>
-            <p><strong>Address:</strong> {place.address}</p>
-            <p><strong>Contact:</strong> {place.contact}</p>
-          </div>
-          <div className="place-image">
-            <img src={place.imageUrl} alt={place.name} />
+    <div className="recommendation-container">
+      <Link to="/recommendations" className="saved-button">
+        Back to Recommendations
+      </Link>
+
+      <h2 style={{ marginTop: '3rem' }}>Saved Locations</h2>
+
+      {places.length === 0 && (
+        <p style={{ color: '#666', marginTop: '1rem' }}>
+          No saved places yet. Go to recommendations and save some!
+        </p>
+      )}
+
+      {places.map((place) => (
+        <div key={place.place_id} className="place-card">
+          {place.photos?.[0] && (
+            <img src={place.photos[0]} alt={place.name} className="place-photo" />
+          )}
+          <div className="place-details">
+            <h4>{place.name}</h4>
+            <p>{place.address}</p>
+            {place.rating && <p>Rating: {place.rating}</p>}
+            {place.types && place.types.length > 0 && (
+              <p>{place.types.slice(0, 3).join(', ')}</p>
+            )}
+            <button onClick={() => removeSaved(place.place_id)}>
+              Remove
+            </button>
           </div>
         </div>
       ))}
     </div>
   );
-};
+}

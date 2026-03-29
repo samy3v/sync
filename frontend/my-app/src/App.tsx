@@ -1,17 +1,12 @@
 import React from 'react';
-import './App.css';
-
 import { Routes, Route } from "react-router-dom";
 import LoginPage from "./pages/Login";
 import HomePage from "./pages/Home";
 import SignUp from "./pages/SignUp";
 import Recommendation from './pages/Recommendation';
 import Saved from './pages/Saved';
-import MapPage from "./pages/map";
+import MapPage from "./pages/Map";
 import UploadTakeout from "./pages/UploadTakeout";
-
-import "./App.css";
-
 
 function App() {
   return (

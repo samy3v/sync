@@ -1,74 +1,72 @@
-body{
-    text-align: center;
-}
-html,  
+html,
 body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: url("/images/login-bg.jpg") center/cover no-repeat fixed;           
-  
+  text-align: center;
+  background: url("/images/login-bg.jpg") center/cover no-repeat fixed;
 }
 
-h4{
-    font-size: 35px;
-    margin-top: 4rem;
-    margin-bottom: 2rem;
+h4 {
+  font-size: 35px;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
 }
 
-form{
-    display: inline-block;
-    align-items: center;
-    height: 270px;
-    width: 350px;
-    margin-bottom: 170px;
-}
-.text_area{
-    align-content: center;
-    border-radius: 22px;
-    margin-bottom: 35px;
-    width: 100%;
-    height: 64px;
-    box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.2), 0 0 20px 0 rgba(0, 0, 0, 0.19);
+form {
+  display: inline-block;
+  align-items: center;
+  height: 270px;
+  width: 350px;
+  margin-bottom: 170px;
 }
 
-.text_input{
-    margin-top: 1.2rem;
-    font-family: 'Montserrat regular';
-    font-size: 20px;
-    border: none;
-    width: 80%;
+.text-area {
+  align-content: center;
+  border-radius: 22px;
+  margin-bottom: 35px;
+  width: 100%;
+  height: 64px;
+  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.2), 0 0 20px 0 rgba(0, 0, 0, 0.19);
 }
 
-.btn{
-    margin-top: 28px;
-    width: 165px;
-    height: 60px;
-    border-radius: 30px;
-    background: #B58DED;
-    border: none;
-    font-family: 'Montserrat';
-    font-size: 20px;
-    color: #ffffff;
-    box-shadow: 0 4px 8px 0 rgba(181, 141, 237, 0.7), 0 6px 20px 0 rgba(181, 141, 237, 0.9);
-    cursor: pointer;
+.text-input {
+  margin-top: 1.2rem;
+  font-family: 'Montserrat regular';
+  font-size: 20px;
+  border: none;
+  width: 80%;
 }
 
-.login{
-    display: inline-block;
-    background: #ffffff;
-    width: 434px;
-    height: 700px;
-    margin-top: 10%;
-    border-radius: 22px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+.btn {
+  margin-top: 28px;
+  width: 165px;
+  height: 60px;
+  border-radius: 30px;
+  background: #B58DED;
+  border: none;
+  font-family: 'Montserrat';
+  font-size: 20px;
+  color: #ffffff;
+  box-shadow: 0 4px 8px 0 rgba(181, 141, 237, 0.7), 0 6px 20px 0 rgba(181, 141, 237, 0.9);
+  cursor: pointer;
 }
 
-.link{
-    color: #0E4579;
-    font-family: 'Montserrat light';
-    font-size: 18px;
-    cursor: pointer;
-    display: block;
-    text-decoration: none;
+.login {
+  display: inline-block;
+  background: #ffffff;
+  width: 434px;
+  height: 700px;
+  margin-top: 10%;
+  border-radius: 22px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.link {
+  color: #0E4579;
+  font-family: 'Montserrat light';
+  font-size: 18px;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
 }

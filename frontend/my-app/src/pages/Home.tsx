@@ -1,27 +1,23 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Home.css";
-
-import { useNavigate } from "react-router-dom";
 
 export default function HomePage() {
   const navigate = useNavigate();
   return (
     <div className="homepage">
-      {/* Navigation bar with Login and Sign Up buttons */}
       <div className="navbar">
         <Link to="/upload-takeout">
           <button className="nav-btn">Upload Takeout</button>
         </Link>
-        <Link to="/Login">
+        <Link to="/login">
           <button className="nav-btn">Login</button>
         </Link>
-        <Link to="/SignUp">
+        <Link to="/signup">
           <button className="nav-btn">Sign Up</button>
         </Link>
       </div>
 
-      {/* Hero Section */}
       <header className="hero">
         <div className="hero-overlay">
           <h1 className="hero-title">Sync</h1>
@@ -30,7 +26,6 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* About Section */}
       <section className="about">
         <h2>About Us</h2>
         <p>
@@ -38,7 +33,6 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* Footer */}
       <footer className="footer">
         <p>&copy; All rights reserved.</p>
       </footer>

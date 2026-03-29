@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo:*)",
+      "Bash(find /c/Users/bouza/OneDrive/Desktop/CS222/sync -type d ! -path */node_modules* ! -path */__pycache__* ! -path */.git* ! -path */.pytest_cache*)",
+      "Bash(wc -l /c/Users/bouza/OneDrive/Desktop/CS222/sync/backend/**/*.py /c/Users/bouza/OneDrive/Desktop/CS222/sync/frontend/my-app/src/**/*.tsx /c/Users/bouza/OneDrive/Desktop/CS222/sync/frontend/my-app/src/**/*.ts)"
+    ]
+  }
+}
